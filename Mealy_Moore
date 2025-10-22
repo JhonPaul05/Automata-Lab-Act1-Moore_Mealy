@@ -1,0 +1,86 @@
+# Automata Laboratory Activity 1
+# Implementation of Mealy and Moore Machines
+# Task: Print 'a' whenever the sequence "01" is encountered
+
+def mealy_machine(input_string):
+    print("\n=== MEALY MACHINE ===")
+    print("Step | Input | Next State | Output")
+    print("-------------------------------")
+
+    state = 'A'   # initial state
+    output = ""
+
+    for i, symbol in enumerate(input_string):
+        if state == 'A':
+            if symbol == '0':
+                next_state = 'B'
+                out = 'b'
+            else:  # symbol == '1'
+                next_state = 'A'
+                out = 'b'
+
+        elif state == 'B':
+            if symbol == '0':
+                next_state = 'B'
+                out = 'b'
+            else:  # symbol == '1'
+                next_state = 'A'
+                out = 'a'  # sequence 01 detected
+
+        print(f"{i+1:>4} |   {symbol}   |     {next_state}      |   {out}")
+        state = next_state
+        output += out
+
+    print("\nFinal Output String (Mealy):", output)
+    return output
+
+
+def moore_machine(input_string):
+    print("\n=== MOORE MACHINE ===")
+    print("Step | Input | Next State | Output")
+    print("-------------------------------")
+
+    state = 'A'   # initial state
+    output = ""
+    outputs = {'A': 'b', 'B': 'b', 'C': 'a'}
+
+    for i, symbol in enumerate(input_string):
+        if state == 'A':
+            if symbol == '0':
+                next_state = 'B'
+            else:
+                next_state = 'A'
+
+        elif state == 'B':
+            if symbol == '0':
+                next_state = 'B'
+            else:
+                next_state = 'C'  # sequence 01 found
+
+        elif state == 'C':
+            if symbol == '0':
+                next_state = 'B'
+            else:
+                next_state = 'A'
+
+        out = outputs[next_state]
+        print(f"{i+1:>4} |   {symbol}   |     {next_state}      |   {out}")
+        state = next_state
+        output += out
+
+    print("\nFinal Output String (Moore):", output)
+    return output
+
+
+# -----------------------
+# MAIN PROGRAM
+# -----------------------
+if __name__ == "__main__":
+    print("Automata Lab Activity 1: Mealy and Moore Machine Example")
+    print("Task: Print 'a' whenever the sequence '01' is encountered.\n")
+
+    # You can edit this input to test other sequences
+    user_input = input("Enter input string (e.g., 0101 or 11001): ").strip()
+
+    mealy_output = mealy_machine(user_input)
+    moore_output = moore_machine(user_input)
